@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>我们的恋爱纪念馆</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-shape shape-a"></div>
+    <div class="bg-shape shape-b"></div>
+
+    <button class="fab-editor" id="openEditor" type="button">编辑信息</button>
+
+    <header class="hero section reveal">
+      <p class="eyebrow">Love Archive</p>
+      <h1>我们在一起的每一天，<br />都值得被认真收藏。</h1>
+      <p class="subtitle">
+        从心动到笃定，把回忆写成一本会发光的纪念册。
+      </p>
+
+      <div class="hero-stats">
+        <article class="stat-card">
+          <p>我们已经在一起</p>
+          <h2 id="daysTogether">0 天</h2>
+        </article>
+        <article class="stat-card">
+          <p>距离下一个纪念日</p>
+          <h2 id="nextAnniversary">0 天</h2>
+        </article>
+      </div>
+    </header>
+
+    <main>
+      <section class="section reveal">
+        <div class="section-title-wrap">
+          <h3 class="section-title">留言板</h3>
+          <p>想说的话，就留在这里给彼此一个惊喜。</p>
+        </div>
+        <div class="guestbook-wrap">
+          <form id="guestbookForm" class="guestbook-form">
+            <input id="guestbookName" type="text" maxlength="20" placeholder="你的称呼（可选）" />
+            <textarea id="guestbookText" rows="3" maxlength="200" placeholder="写下今天想说的话..." required></textarea>
+            <button type="submit" class="primary-btn">发布留言</button>
+            <p id="guestbookStatus" class="editor-status"></p>
+          </form>
+          <div class="guestbook-list" id="guestbookList"></div>
+        </div>
+      </section>
+
+      <section class="section reveal">
+        <div class="section-title-wrap">
+          <h3 class="section-title">重要日期</h3>
+          <p>每个特别的日子，都会反复提醒我们为何相爱。</p>
+        </div>
+        <div class="date-grid">
+          <article class="date-card">
+            <p class="date-label">TA 的生日</p>
+            <h4 id="birthdayLabel">8 月 18 日</h4>
+            <p id="birthdayCountdown">倒计时计算中...</p>
+          </article>
+          <article class="date-card">
+            <p class="date-label">表白纪念日</p>
+            <h4 id="confessionLabel">5 月 20 日</h4>
+            <p id="confessionCountdown">倒计时计算中...</p>
+          </article>
+          <article class="date-card">
+            <p class="date-label">咚咚生日</p>
+            <h4 id="dongdongBirthdayLabel">10 月 1 日</h4>
+            <p id="dongdongBirthdayCountdown">倒计时计算中...</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section reveal">
+        <div class="section-title-wrap">
+          <h3 class="section-title">我们的时间线</h3>
+          <p>不是大事才值得纪念，平凡的瞬间也很闪亮。</p>
+        </div>
+
+        <div class="timeline" id="timeline"></div>
+      </section>
+
+      <section class="section reveal">
+        <div class="section-title-wrap">
+          <h3 class="section-title">回忆墙</h3>
+          <p>把那些心动的碎片，慢慢拼成我们的故事。</p>
+        </div>
+
+        <div class="memory-grid" id="memoryGrid"></div>
+      </section>
+
+      <section class="section reveal">
+        <div class="section-title-wrap">
+          <h3 class="section-title">我们的小愿望</h3>
+          <p>愿望一个个实现，日子也会越来越甜。</p>
+        </div>
+
+        <ul class="wish-list" id="wishList"></ul>
+      </section>
+
+      <section class="section letter reveal">
+        <h3 class="section-title">给你的一封小信</h3>
+        <p id="loveLetter"></p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Made with love · <span id="coupleNames">小明 & 小雨</span>
+      </p>
+    </footer>
+
+    <div class="editor-overlay" id="editorOverlay"></div>
+    <aside class="editor-panel" id="editorPanel" aria-hidden="true">
+      <div class="editor-head">
+        <h3>编辑恋爱纪念馆</h3>
+        <button type="button" class="ghost-btn" id="closeEditor">关闭</button>
+      </div>
+
+      <form id="editorForm" class="editor-form">
+        <label>
+          你们的名字
+          <input id="formCoupleNames" type="text" placeholder="例如：小明 & 小雨" required />
+        </label>
+
+        <div class="field-row">
+          <label>
+            TA 生日
+            <input id="formPartnerBirthday" type="date" required />
+          </label>
+          <label>
+            表白纪念日
+            <input id="formConfessionDate" type="date" required />
+          </label>
+        </div>
+
+        <label>
+          咚咚生日
+          <input id="formDongdongBirthday" type="date" required />
+        </label>
+
+        <div class="timeline-editor">
+          <p class="timeline-editor-title">时间线（每条填写日期、标题和描述）</p>
+          <div id="formTimelineList" class="timeline-editor-list"></div>
+          <button type="button" class="ghost-btn" id="addTimelineRow">新增一条时间线</button>
+        </div>
+
+        <div class="memory-editor">
+          <p class="memory-editor-title">回忆墙（每条填写时间和文案）</p>
+          <div id="formMemoriesList" class="memory-editor-list"></div>
+          <button type="button" class="ghost-btn" id="addMemoryRow">新增一条回忆</button>
+        </div>
+
+        <label>
+          回忆照片（可多选）
+          <input id="formMemoryImages" type="file" accept="image/*" multiple />
+        </label>
+
+        <label>
+          愿望清单（每行一个）
+          <textarea id="formWishes" rows="5" placeholder="一起看一次流星雨"></textarea>
+        </label>
+
+        <label>
+          给 TA 的信
+          <textarea id="formLetter" rows="5"></textarea>
+        </label>
+
+        <p id="editorStatus" class="editor-status"></p>
+
+        <div class="editor-actions">
+          <button type="submit" class="primary-btn">保存并更新页面</button>
+        </div>
+      </form>
+    </aside>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "love-memorial-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API server for love memorial site",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
